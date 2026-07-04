@@ -16,6 +16,21 @@
         alsa-lib
         udev
         vulkan-loader
+        # minifb 需要的 X11 库
+        xorg.libX11
+        xorg.libXcursor
+        xorg.libXrandr
+        xorg.libXi
+        xorg.libXext
+      ];
+
+      # 让 minifb 编译时能找到 X11 头文件和库
+      LD_LIBRARY_PATH = with pkgs; pkgs.lib.makeLibraryPath [
+        xorg.libX11
+        xorg.libXcursor
+        xorg.libXrandr
+        xorg.libXi
+        xorg.libXext
       ];
 
       shellHook = ''

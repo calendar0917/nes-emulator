@@ -5,3 +5,4 @@ edition = "2021"
 description = "A NES emulator built from scratch, for learning"
 
 [dependencies]
+minifb = "0.28.0"
